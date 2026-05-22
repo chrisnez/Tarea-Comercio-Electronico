@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Change shop page title from "Shop" to "ChrisnezShop" -->
+    <template id="shop_page_title" name="Shop Page Title"
+              inherit_id="website_sale.products" priority="50">
+        <xpath expr="//t[@t-set='additional_title']" position="replace">
+            <t t-set="additional_title">ChrisnezShop</t>
+        </xpath>
+    </template>
+
+    <!-- Change breadcrumb "Products" to "Nuestros Productos" -->
+    <template id="shop_breadcrumb_text" name="Shop Breadcrumb"
+              inherit_id="website_sale.products_breadcrumb" priority="50">
+        <xpath expr="//a[text()='Products']" position="replace">
+            <a href="/shop">Nuestros Productos</a>
+        </xpath>
+    </template>
+
+    <!-- Change "All Products" in product detail breadcrumb -->
+    <template id="product_breadcrumb_all" name="Product Detail Breadcrumb"
+              inherit_id="website_sale.product" priority="50">
+        <xpath expr="//a[text()='All Products']" position="replace">
+            <a t-att-href="keep(category=0)">Todos los Productos</a>
+        </xpath>
+    </template>
+</odoo>

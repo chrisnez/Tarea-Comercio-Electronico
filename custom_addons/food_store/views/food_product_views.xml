@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de ventana para ver productos con campos extendidos -->
+        <record id="action_food_product_template" model="ir.actions.act_window">
+            <field name="name">Productos Alimenticios</field>
+            <field name="res_model">product.template</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('food_category_id', '!=', False)]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Gestione los productos alimenticios
+                </p>
+                <p>
+                    Complete la información nutricional, alérgenos y datos de conservación.
+                </p>
+            </field>
+        </record>
+
+        <!-- Heredar vista tree de producto. Agregar columnas de alimentos -->
+        <record id="view_food_product_tree" model="ir.ui.view">
+            <field name="name">product.template.food.tree</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="list_price" position="after">
+                    <field name="food_category_id" string="Categoría"/>
+                    <field name="supplier_id" string="Proveedor"/>
+                    <field name="is_perishable" string="Perecedero"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Heredar vista form de producto. Agregar campos de alimento -->
+        <record id="view_food_product_form" model="ir.ui.view">
+            <field name="name">product.template.food.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+
+                <!-- Agregar campos de alimento en la sección de precio -->
+                <xpath expr="//group[@name='group_standard_price']" position="after">
+                    <group string="Información de Alimento" name="food_info_group">
+                        <field name="food_category_id" string="Categoría de Alimento"/>
+                        <field name="supplier_id" string="Proveedor"/>
+                        <field name="origin_country" string="País de Origen"/>
+                        <field name="is_perishable" string="Es Perecedero"/>
+                        <field name="storage_temp" string="Temperatura de Conservación"/>
+                        <field name="expiration_days" string="Días de Vencimiento"/>
+                        <field name="expiration_date" string="Fecha de Vencimiento"/>
+                        <field name="certifications" string="Certificaciones"/>
+                    </group>
+                </xpath>
+
+                <!-- Agregar pestañas de Información Nutricional y Alérgenos -->
+                <xpath expr="//notebook[1]" position="inside">
+                    <page string="Información Nutricional" name="nutritional_info_page">
+                        <group>
+                            <field name="nutritional_info" string="Información Nutricional"
+                                   placeholder="Valores nutricionales por porción..."/>
+                            <field name="ingredients" string="Ingredientes"
+                                   placeholder="Lista completa de ingredientes..."/>
+                        </group>
+                    </page>
+                    <page string="Alérgenos" name="allergens_page">
+                        <group>
+                            <field name="allergens" string="Alérgenos"
+                                   placeholder="Contiene: gluten, lácteos, frutos secos, soja, etc..."/>
+                            <p class="oe_grey">
+                                <i class="fa fa-info-circle"/> 
+                                Identifique todos los alérgenos presentes en el producto
+                                según la normativa vigente.
+                            </p>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- Filtros de búsqueda para productos alimenticios -->
+        <record id="view_food_product_search" model="ir.ui.view">
+            <field name="name">product.template.food.search</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_search_view"/>
+            <field name="arch" type="xml">
+                <filter name="inactive" position="after">
+                    <filter name="food_category_filter"
+                            string="Categoría Alimenticia"
+                            context="{'group_by': 'food_category_id'}"
+                            help="Agrupar por categoría de alimentos"/>
+                    <filter name="supplier_filter"
+                            string="Proveedor"
+                            context="{'group_by': 'supplier_id'}"
+                            help="Agrupar por proveedor"/>
+                    <separator/>
+                    <filter name="food_perishable"
+                            string="Perecederos"
+                            domain="[('is_perishable','=',True)]"/>
+                    <filter name="food_non_perishable"
+                            string="No Perecederos"
+                            domain="[('is_perishable','=',False)]"/>
+                </filter>
+            </field>
+        </record>
+
+    </data>
+</odoo>

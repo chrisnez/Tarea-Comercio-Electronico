@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de ventana para Pedidos -->
+        <record id="action_food_order" model="ir.actions.act_window">
+            <field name="name">Pedidos</field>
+            <field name="res_model">food.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Gestione los pedidos de alimentos y bebidas
+                </p>
+                <p>
+                    Cree, confirme y dé seguimiento a los pedidos de sus clientes.
+                </p>
+            </field>
+        </record>
+
+        <!-- Vista Tree -->
+        <record id="view_food_order_tree" model="ir.ui.view">
+            <field name="name">food.order.tree</field>
+            <field name="model">food.order</field>
+            <field name="arch" type="xml">
+                <tree string="Pedidos" default_order="date_order desc">
+                    <field name="name" string="Pedido N°"/>
+                    <field name="customer_name" string="Cliente"/>
+                    <field name="date_order" string="Fecha del Pedido"/>
+                    <field name="state" string="Estado" widget="badge"
+                           decoration-success="state in ('delivered','shipped')"
+                           decoration-warning="state == 'confirmed'"
+                           decoration-info="state == 'preparing'"
+                           decoration-muted="state == 'draft'"
+                           decoration-danger="state == 'cancelled'"/>
+                    <field name="amount_total" string="Total" widget="monetary"/>
+                    <field name="payment_method" string="Método de Pago"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista Form -->
+        <record id="view_food_order_form" model="ir.ui.view">
+            <field name="name">food.order.form</field>
+            <field name="model">food.order</field>
+            <field name="arch" type="xml">
+                <form string="Pedido">
+                    <header>
+                        <button name="action_confirm" type="object"
+                                string="Confirmar" class="btn-primary"
+                                invisible="state != 'draft'"
+                                groups="base.group_user"/>
+                        <button name="action_prepare" type="object"
+                                string="Poner en Preparación" class="btn-warning"
+                                invisible="state != 'confirmed'"
+                                groups="base.group_user"/>
+                        <button name="action_ship" type="object"
+                                string="Enviar" class="btn-info"
+                                invisible="state != 'preparing'"
+                                groups="base.group_user"/>
+                        <button name="action_deliver" type="object"
+                                string="Entregar" class="btn-success"
+                                invisible="state != 'shipped'"
+                                groups="base.group_user"/>
+                        <button name="action_cancel" type="object"
+                                string="Cancelar Pedido" class="btn-danger"
+                                invisible="state not in ('draft','confirmed','preparing')"
+                                groups="base.group_user"/>
+                        <field name="state" string="Estado" widget="statusbar"
+                               statusbar_visible="draft,confirmed,preparing,shipped,delivered"
+                               statusbar_colors='{"confirmed":"blue","preparing":"orange","shipped":"purple","delivered":"green"}'/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" string="Pedido N°"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Cliente">
+                                <field name="customer_id" string="Cliente"
+                                       options="{'no_create': True}"
+                                       context="{'show_address': 1}"/>
+                                <field name="customer_name" string="Nombre del Cliente"/>
+                                <field name="delivery_address" string="Dirección de Entrega"
+                                       placeholder="Dirección donde se entregará el pedido..."/>
+                            </group>
+                            <group string="Fechas">
+                                <field name="date_order" string="Fecha del Pedido"/>
+                                <field name="delivery_date" string="Fecha de Entrega Estimada"/>
+                            </group>
+                        </group>
+
+                        <group string="Información del Pedido">
+                            <group>
+                                <field name="payment_method" string="Método de Pago"/>
+                            </group>
+                            <group>
+                                <field name="currency_id" string="Moneda"/>
+                                <field name="notes" string="Notas"
+                                       placeholder="Notas adicionales del pedido..."/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Líneas del Pedido">
+                                <field name="order_line_ids" string="Productos">
+                                    <tree string="Líneas de pedido" editable="bottom">
+                                        <field name="product_id" string="Producto"/>
+                                        <field name="product_name" string="Nombre"/>
+                                        <field name="quantity" string="Cantidad"/>
+                                        <field name="uom_id" string="Unidad"/>
+                                        <field name="price_unit" string="Precio Unitario"/>
+                                        <field name="discount" string="Descuento (%)"/>
+                                        <field name="subtotal" string="Subtotal" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                        <!-- Totales -->
+                        <div class="oe_right oe_button_box" name="totals">
+                            <table class="o_group o_inner_group">
+                                <tr>
+                                    <td class="o_td_label">
+                                        <label for="amount_subtotal" string="Subtotal"/>
+                                    </td>
+                                    <td>
+                                        <field name="amount_subtotal" string="Subtotal"
+                                               widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="o_td_label">
+                                        <label for="amount_total" string="Total"/>
+                                    </td>
+                                    <td>
+                                        <field name="amount_total" string="Total"
+                                               widget="monetary" options="{'currency_field': 'currency_id'}"
+                                               class="text_bold"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista Search -->
+        <record id="view_food_order_search" model="ir.ui.view">
+            <field name="name">food.order.search</field>
+            <field name="model">food.order</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Pedidos">
+                    <field name="name" string="Pedido N°"
+                           filter_domain="[('name','ilike',self)]"/>
+                    <field name="customer_id" string="Cliente"/>
+                    <field name="customer_name" string="Nombre del Cliente"
+                           filter_domain="[('customer_name','ilike',self)]"/>
+                    <field name="date_order" string="Fecha del Pedido"/>
+                    <field name="delivery_date" string="Fecha de Entrega"/>
+
+                    <filter name="draft" string="Borrador" domain="[('state','=','draft')]"/>
+                    <filter name="confirmed" string="Confirmados" domain="[('state','=','confirmed')]"/>
+                    <filter name="preparing" string="En Preparación" domain="[('state','=','preparing')]"/>
+                    <filter name="shipped" string="Enviados" domain="[('state','=','shipped')]"/>
+                    <filter name="delivered" string="Entregados" domain="[('state','=','delivered')]"/>
+                    <filter name="cancelled" string="Cancelados" domain="[('state','=','cancelled')]"/>
+
+                    <separator/>
+                    <filter name="group_by_state" string="Agrupar por Estado"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_by_customer" string="Agrupar por Cliente"
+                            context="{'group_by': 'customer_id'}"/>
+                    <separator/>
+                    <filter name="this_month" string="Este Mes"
+                            date="date_order"/>
+                    <filter name="this_week" string="Esta Semana"
+                            date="date_order"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

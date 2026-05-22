@@ -1,0 +1,31 @@
+# Odoo source (descargar aparte)
+odoo/
+odoo.tar.gz
+
+# Entorno virtual
+odoo/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Logs
+*.log
+odoo.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# DB dump
+*.dump
+*.sql
+*.backup
+
+# Temp
+/tmp/
+/tmp/*

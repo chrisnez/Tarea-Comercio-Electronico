@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de ventana para Proveedores -->
+        <record id="action_food_supplier" model="ir.actions.act_window">
+            <field name="name">Proveedores</field>
+            <field name="res_model">food.supplier</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Registre los proveedores de alimentos y bebidas
+                </p>
+                <p>
+                    Gestione los datos de contacto, direcciones y productos de cada proveedor.
+                </p>
+            </field>
+        </record>
+
+        <!-- Vista Tree -->
+        <record id="view_food_supplier_tree" model="ir.ui.view">
+            <field name="name">food.supplier.tree</field>
+            <field name="model">food.supplier</field>
+            <field name="arch" type="xml">
+                <tree string="Proveedores" editable="bottom">
+                    <field name="name" string="Nombre"/>
+                    <field name="phone" string="Teléfono"/>
+                    <field name="email" string="Correo Electrónico"/>
+                    <field name="product_count" string="Cant. Productos"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista Form -->
+        <record id="view_food_supplier_form" model="ir.ui.view">
+            <field name="name">food.supplier.form</field>
+            <field name="model">food.supplier</field>
+            <field name="arch" type="xml">
+                <form string="Proveedor">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_toggle"
+                                       options="{'terminology': 'active'}"/>
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nombre del proveedor..."/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Información de Contacto">
+                                <field name="contact_person" string="Persona de Contacto"/>
+                                <field name="phone" string="Teléfono"/>
+                                <field name="email" string="Correo Electrónico"/>
+                                <field name="website" string="Sitio Web"/>
+                            </group>
+                            <group string="Dirección">
+                                <field name="street" string="Dirección"/>
+                                <field name="city" string="Ciudad"/>
+                                <field name="state" string="Provincia/Estado"/>
+                                <field name="country" string="País"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Productos">
+                                <field name="product_ids" string="Productos">
+                                    <tree string="Productos del proveedor">
+                                        <field name="name" string="Nombre"/>
+                                        <field name="list_price" string="Precio"/>
+                                        <field name="food_category_id" string="Categoría"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notas">
+                                <field name="notes" string="Notas internas"
+                                       placeholder="Notas y observaciones sobre el proveedor..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista Search -->
+        <record id="view_food_supplier_search" model="ir.ui.view">
+            <field name="name">food.supplier.search</field>
+            <field name="model">food.supplier</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Proveedores">
+                    <field name="name" string="Nombre" filter_domain="[('name','ilike',self)]"/>
+                    <field name="email" string="Correo Electrónico"
+                           filter_domain="[('email','ilike',self)]"/>
+                    <field name="phone" string="Teléfono"
+                           filter_domain="[('phone','ilike',self)]"/>
+                    <filter name="active" string="Activos" domain="[('active','=',True)]"/>
+                    <filter name="inactive" string="Inactivos" domain="[('active','=',False)]"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

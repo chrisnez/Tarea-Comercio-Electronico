@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de ventana para Reseñas -->
+        <record id="action_food_review" model="ir.actions.act_window">
+            <field name="name">Reseñas</field>
+            <field name="res_model">food.review</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Revise y apruebe las reseñas de productos
+                </p>
+                <p>
+                    Los clientes califican los productos del 1 al 5.
+                    Apruebe las reseñas para que sean visibles en la tienda online.
+                </p>
+            </field>
+        </record>
+
+        <!-- Vista Tree -->
+        <record id="view_food_review_tree" model="ir.ui.view">
+            <field name="name">food.review.tree</field>
+            <field name="model">food.review</field>
+            <field name="arch" type="xml">
+                <tree string="Reseñas" default_order="review_date desc">
+                    <field name="product_id" string="Producto"/>
+                    <field name="customer_name" string="Cliente"/>
+                    <field name="rating" string="Puntuación" widget="badge"
+                           decoration-success="rating in ('4','5')"
+                           decoration-warning="rating == '3'"
+                           decoration-danger="rating in ('1','2')"/>
+                    <field name="rating_value" string="Valor"/>
+                    <field name="title" string="Título"/>
+                    <field name="review_date" string="Fecha"/>
+                    <field name="would_recommend" string="Lo Recomienda"/>
+                    <field name="is_approved" string="Aprobado"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista Form -->
+        <record id="view_food_review_form" model="ir.ui.view">
+            <field name="name">food.review.form</field>
+            <field name="model">food.review</field>
+            <field name="arch" type="xml">
+                <form string="Reseña">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="title" placeholder="Título de la reseña..."/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Producto y Cliente">
+                                <field name="product_id" string="Producto"
+                                       options="{'no_create': True}"/>
+                                <field name="customer_id" string="Cliente"
+                                       options="{'no_create': True}"/>
+                                <field name="customer_name" string="Nombre del Cliente"/>
+                            </group>
+                            <group string="Puntuación">
+                                <field name="rating" string="Puntuación"/>
+                                <field name="rating_value" string="Valor Numérico"/>
+                                <field name="would_recommend" string="Lo Recomienda"/>
+                            </group>
+                        </group>
+
+                        <group string="Comentario">
+                            <field name="comment" string="Comentario"
+                                   placeholder="Comentario detallado del cliente sobre el producto..."/>
+                        </group>
+
+                        <group string="Aprobación">
+                            <group>
+                                <field name="is_approved" string="Aprobado"/>
+                                <p class="oe_grey">
+                                    <i class="fa fa-info-circle"/>
+                                    Las reseñas deben ser aprobadas para mostrarse en la tienda online.
+                                </p>
+                            </group>
+                            <group>
+                                <field name="review_date" string="Fecha de Reseña"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista Search -->
+        <record id="view_food_review_search" model="ir.ui.view">
+            <field name="name">food.review.search</field>
+            <field name="model">food.review</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Reseñas">
+                    <field name="product_id" string="Producto"/>
+                    <field name="customer_id" string="Cliente"/>
+                    <field name="title" string="Título" filter_domain="[('title','ilike',self)]"/>
+                    <field name="rating" string="Puntuación"/>
+
+                    <filter name="approved" string="Aprobadas" domain="[('is_approved','=',True)]"/>
+                    <filter name="pending" string="Pendientes" domain="[('is_approved','=',False)]"/>
+                    <filter name="recommended" string="Recomendados" domain="[('would_recommend','=',True)]"/>
+
+                    <separator/>
+                    <filter name="group_by_product" string="Agrupar por Producto"
+                            context="{'group_by': 'product_id'}"/>
+                    <filter name="group_by_rating" string="Agrupar por Puntuación"
+                            context="{'group_by': 'rating'}"/>
+                    <separator/>
+                    <filter name="high_rating" string="Altas (4-5)"
+                            domain="[('rating','in',('4','5'))]"/>
+                    <filter name="low_rating" string="Bajas (1-2)"
+                            domain="[('rating','in',('1','2'))]"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

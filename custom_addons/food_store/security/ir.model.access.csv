@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_food_category_user,food.category.user,model_food_category,base.group_user,1,1,1,1
+access_food_category_salesman,food.category.salesman,model_food_category,sales_team.group_sale_salesman,1,1,1,1
+access_food_supplier_user,food.supplier.user,model_food_supplier,base.group_user,1,1,1,1
+access_food_supplier_salesman,food.supplier.salesman,model_food_supplier,sales_team.group_sale_salesman,1,1,1,1
+access_food_order_user,food.order.user,model_food_order,base.group_user,1,1,1,1
+access_food_order_salesman,food.order.salesman,model_food_order,sales_team.group_sale_salesman,1,1,1,1
+access_food_order_line_user,food.order.line.user,model_food_order_line,base.group_user,1,1,1,1
+access_food_order_line_salesman,food.order.line.salesman,model_food_order_line,sales_team.group_sale_salesman,1,1,1,1
+access_food_review_user,food.review.user,model_food_review,base.group_user,1,1,1,1
+access_food_review_salesman,food.review.salesman,model_food_review,sales_team.group_sale_salesman,1,1,1,1
+access_food_product_template_user,food.product.template.user,model_product_template,base.group_user,1,1,1,1
+access_food_product_template_salesman,food.product.template.salesman,model_product_template,sales_team.group_sale_salesman,1,1,1,1

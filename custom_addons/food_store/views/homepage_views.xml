@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="chrisnez_homepage" name="ChrisnezShop Homepage">
+        <t t-call="website.layout">
+            <t t-set="additional_title">ChrisnezShop - Tu Tienda de Alimentos</t>
+
+            <!-- ===================== HERO SECTION ===================== -->
+            <section class="s_cover s_parallax_no_overflow_hidden pt96 pb96 o_colored_level" data-snippet="s_cover"
+                     style="background-image: linear-gradient(135deg, #2d5016 0%, #4a8c1f 50%, #6baf3d 100%);">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 o_colored_level pb24 pt24" style="color: #fff;">
+                            <h1 class="o_default_snippet_text" style="font-size: 3rem; font-weight: 800; line-height: 1.2;">
+                                Alimentos Frescos y de Calidad
+                            </h1>
+                            <p class="lead mb16 mt16" style="font-size: 1.3rem; opacity: 0.9;">
+                                Descubrí nuestra selección de productos frescos, lácteos, carnes, panadería y snacks.
+                                Todo para tu mesa, con la mejor calidad y los mejores precios.
+                            </p>
+                            <a href="/shop" class="btn btn-primary btn-lg mt16"
+                               style="padding: 15px 40px; font-size: 1.2rem; font-weight: 700; background: #f5a623; border-color: #f5a623; color: #fff;">
+                                VER TIENDA
+                            </a>
+                        </div>
+                        <div class="col-lg-6 o_colored_level text-center">
+                            <div style="font-size: 10rem; line-height: 1; opacity: 0.8;">
+                                🥖 🥩 🥤
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== FEATURED PRODUCTS ===================== -->
+            <section class="pt64 pb64">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="display-5 fw-bold" style="color: #2d5016;">Productos Destacados</h2>
+                        <p class="lead text-muted">Los favoritos de nuestra tienda</p>
+                    </div>
+                    <div class="row">
+                        <t t-foreach="featured_products" t-as="product">
+                            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                                <div class="card h-100 border-0 shadow-sm" style="border-radius: 15px;">
+                                    <a t-attf-href="/shop/{{ slugify(product.name) }}-{{ product.id }}">
+                                        <img t-att-src="'/web/image/product.template/' + str(product.id) + '/image_512'"
+                                             class="card-img-top p-3" t-att-alt="product.name"
+                                             style="height: 200px; object-fit: contain;"/>
+                                    </a>
+                                    <div class="card-body pt-0">
+                                        <h6 class="card-title text-truncate">
+                                            <a t-attf-href="/shop/{{ slugify(product.name) }}-{{ product.id }}"
+                                               class="text-decoration-none text-dark">
+                                                <t t-esc="product.name"/>
+                                            </a>
+                                        </h6>
+                                        <p class="card-text text-muted small mb-1">
+                                            <t t-esc="product.food_category_id.name or ''"/>
+                                        </p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold fs-5" style="color: #2d5016;">
+                                                <t t-esc="product.list_price" t-options='{"widget": "monetary", "display_currency": website.currency_id}'/>
+                                            </span>
+                                            <a t-attf-href="/shop/{{ slugify(product.name) }}-{{ product.id }}"
+                                               class="btn btn-sm" style="background: #2d5016; color: #fff; border-radius: 20px;">
+                                                Ver
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="/shop" class="btn btn-lg"
+                           style="background: #2d5016; color: #fff; padding: 12px 50px; border-radius: 30px; font-weight: 700;">
+                            Ver Todos los Productos
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== CATEGORIES GRID ===================== -->
+            <section class="pt64 pb64 o_colored_level" style="background: #f8f9fa;">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="display-5 fw-bold" style="color: #2d5016;">Categorías</h2>
+                        <p class="lead text-muted">Explorá nuestros productos por categoría</p>
+                    </div>
+                    <div class="row g-4">
+                        <t t-foreach="categories" t-as="cat">
+                            <div class="col-lg-4 col-md-6">
+                                <a t-attf-href="/shop/category/{{ slugify(cat.name) }}-{{ cat.id }}"
+                                   class="text-decoration-none">
+                                    <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                                        <div class="card-body text-center py-5">
+                                            <div style="font-size: 4rem; margin-bottom: 15px;">
+                                                <t t-if="cat.name == 'Bebidas'">🥤</t>
+                                                <t t-if="cat.name == 'Lácteos'">🧀</t>
+                                                <t t-if="cat.name == 'Carnes'">🥩</t>
+                                                <t t-if="cat.name == 'Panadería'">🥖</t>
+                                                <t t-if="cat.name == 'Snacks'">🍿</t>
+                                            </div>
+                                            <h4 class="fw-bold" style="color: #2d5016;">
+                                                <t t-esc="cat.name"/>
+                                            </h4>
+                                            <p class="text-muted mb-0">
+                                                Todos nuestros productos
+                                            </p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== REVIEWS ===================== -->
+            <t t-if="reviews">
+                <section class="pt64 pb64">
+                    <div class="container">
+                        <div class="text-center mb-5">
+                            <h2 class="display-5 fw-bold" style="color: #2d5016;">Lo Que Dicen Nuestros Clientes</h2>
+                            <p class="lead text-muted">Opiniones reales de nuestros productos</p>
+                        </div>
+                        <div class="row">
+                            <t t-foreach="reviews" t-as="review">
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+                                        <div class="card-body">
+                                            <div class="mb-2" style="color: #f5a623; font-size: 1.2rem;">
+                                                <t t-foreach="range(int(review.rating))" t-as="i">★</t>
+                                                <t t-foreach="range(5 - int(review.rating))" t-as="i">☆</t>
+                                            </div>
+                                            <h5 class="fw-bold">
+                                                <t t-esc="review.title"/>
+                                            </h5>
+                                            <p class="text-muted small">
+                                                <t t-esc="review.comment"/>
+                                            </p>
+                                            <div class="mt-2">
+                                                <small class="text-muted">
+                                                    — <t t-esc="review.customer_id.name"/>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </t>
+
+            <!-- ===================== CTA BANNER ===================== -->
+            <section class="pt48 pb48 o_colored_level" style="background: linear-gradient(135deg, #f5a623 0%, #ff8c00 100%);">
+                <div class="container text-center">
+                    <h2 class="display-5 fw-bold text-white mb-3">¿Listo para Hacer tu Pedido?</h2>
+                    <p class="lead text-white mb-4 opacity-90">
+                        Productos frescos, entrega rápida y los mejores precios
+                    </p>
+                    <a href="/shop" class="btn btn-lg text-white fw-bold"
+                       style="background: #2d5016; padding: 12px 50px; border-radius: 30px;">
+                        IR A LA TIENDA
+                    </a>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

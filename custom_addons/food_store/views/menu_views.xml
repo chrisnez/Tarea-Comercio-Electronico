@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menú principal de Alimentos y Bebidas -->
+        <menuitem id="menu_food_store_root"
+                  name="Alimentos y Bebidas"
+                  sequence="50"
+                  groups="base.group_user"/>
+
+        <!-- Submenú Categorías -->
+        <menuitem id="menu_food_category"
+                  name="Categorías"
+                  parent="menu_food_store_root"
+                  sequence="10"
+                  action="action_food_category"/>
+
+        <!-- Submenú Proveedores -->
+        <menuitem id="menu_food_supplier"
+                  name="Proveedores"
+                  parent="menu_food_store_root"
+                  sequence="20"
+                  action="action_food_supplier"/>
+
+        <!-- Submenú Productos (filtrados por categoría de alimento) -->
+        <menuitem id="menu_food_product"
+                  name="Productos"
+                  parent="menu_food_store_root"
+                  sequence="30"
+                  action="action_food_product_template"/>
+
+        <!-- Submenú Pedidos -->
+        <menuitem id="menu_food_order"
+                  name="Pedidos"
+                  parent="menu_food_store_root"
+                  sequence="40"
+                  action="action_food_order"/>
+
+        <!-- Submenú Reseñas -->
+        <menuitem id="menu_food_review"
+                  name="Reseñas"
+                  parent="menu_food_store_root"
+                  sequence="50"
+                  action="action_food_review"/>
+
+    </data>
+</odoo>

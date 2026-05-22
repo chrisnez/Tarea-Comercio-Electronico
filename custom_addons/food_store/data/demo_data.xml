@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Secuencia para números de pedido -->
+        <record id="seq_food_order" model="ir.sequence">
+            <field name="name">Secuencia de Pedidos</field>
+            <field name="code">food.order</field>
+            <field name="prefix">PED-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- CATEGORÍAS DE ALIMENTOS -->
+        <!-- ============================================================ -->
+
+        <record id="food_category_bebidas" model="food.category">
+            <field name="name">Bebidas</field>
+            <field name="description">Bebidas y refrescos de todo tipo, incluyendo gaseosas, jugos, aguas saborizadas y bebidas energéticas.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_category_lacteos" model="food.category">
+            <field name="name">Lácteos</field>
+            <field name="description">Productos lácteos como leche, yogures, quesos y cremas.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_category_carnes" model="food.category">
+            <field name="name">Carnes</field>
+            <field name="description">Carnes frescas y procesadas, incluyendo carne vacuna, pollo, cerdo y embutidos.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_category_panaderia" model="food.category">
+            <field name="name">Panadería</field>
+            <field name="description">Panificados, facturas, galletitas y productos de pastelería.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_category_snacks" model="food.category">
+            <field name="name">Snacks</field>
+            <field name="description">Snacks salados, papas fritas, frutos secos, barritas de cereal y productos para picar.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- PROVEEDORES -->
+        <!-- ============================================================ -->
+
+        <record id="food_supplier_distribuidora_sur" model="food.supplier">
+            <field name="name">Distribuidora del Sur S.A.</field>
+            <field name="contact_person">Carlos Méndez</field>
+            <field name="phone">+54 11 4321-0987</field>
+            <field name="email">carlos.mendez@distribuidorasur.com</field>
+            <field name="website">www.distribuidorasur.com</field>
+            <field name="street">Av. Belgrano 1456</field>
+            <field name="city">CABA</field>
+            <field name="state">Buenos Aires</field>
+            <field name="country">Argentina</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_supplier_alimentos_pampeanos" model="food.supplier">
+            <field name="name">Alimentos Pampeanos SRL</field>
+            <field name="contact_person">María Fernanda López</field>
+            <field name="phone">+54 2954 45-6789</field>
+            <field name="email">mf.lopez@alimentospampeanos.com</field>
+            <field name="website">www.alimentospampeanos.com</field>
+            <field name="street">Ruta Nacional 5 Km 320</field>
+            <field name="city">Santa Rosa</field>
+            <field name="state">La Pampa</field>
+            <field name="country">Argentina</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="food_supplier_gourmet_select" model="food.supplier">
+            <field name="name">Gourmet Select S.A.</field>
+            <field name="contact_person">Diego Martínez</field>
+            <field name="phone">+54 351 568-9012</field>
+            <field name="email">diego.martinez@gourmetselect.com</field>
+            <field name="website">www.gourmetselect.com</field>
+            <field name="street">Av. Colón 789</field>
+            <field name="city">Córdoba</field>
+            <field name="state">Córdoba</field>
+            <field name="country">Argentina</field>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>
